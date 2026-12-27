@@ -132,15 +132,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xs">
         <a href="index.html" class="px-3 py-2 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">Home</a>
         <a href="index.html" aria-current="page" class="px-3 py-2 rounded-sm font-label text-label-lg text-secondary bg-surface-container border border-secondary/30 shadow-[0_0_12px_rgba(56,189,248,0.15)]">Typing Test</a>
+        <a href="profile.html" class="px-3 py-2 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface">Profile</a>
         <a href="leaderboard.html" class="px-3 py-2 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">Leaderboard</a>
-        <a href="leaderboard.html" class="px-3 py-2 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">Challenges</a>
-        <a href="../profile/Profile.html" class="px-3 py-2 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">Statistics</a>
-        <a href="../profile/Profile.html" class="px-3 py-2 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">Settings</a>
+        
+        
+        
       </nav>
 
       <!-- Right Actions: Profile & Mobile Menu -->
       <div class="flex items-center gap-gutter-sm">
-        <a href="../profile/Profile.html" aria-label="Open profile dashboard" class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant hover:border-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+        <a href="profile.html" aria-label="Open profile dashboard" class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant hover:border-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
           <span class="w-6 h-6 rounded-full bg-primary/20 border border-primary/50 flex items-center justify-center text-primary">
             <span class="material-symbols-outlined text-body-md">person</span>
           </span>
@@ -158,10 +159,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="grid grid-cols-2 gap-gutter-xs">
         <a href="index.html" class="px-3 py-2 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface">Home</a>
         <a href="index.html" aria-current="page" class="px-3 py-2 rounded-sm font-label text-label-lg text-secondary bg-surface-container">Typing Test</a>
+        <a href="profile.html">Profile</a>
         <a href="leaderboard.html" class="px-3 py-2 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface">Leaderboard</a>
-        <a href="leaderboard.html" class="px-3 py-2 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface">Challenges</a>
-        <a href="../profile/Profile.html" class="px-3 py-2 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface">Statistics</a>
-        <a href="../profile/Profile.html" class="px-3 py-2 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface">Settings</a>
+        
+        
+        
       </div>
     </nav>
   </header>
@@ -332,9 +334,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         expert: ["microarchitecture", "multithreading", "synchronization", "interoperability", "decentralization", "parallelism", "observability", "vectorization", "idempotency", "backpropagation", "spectrophotometry", "electromagnetic", "thermodynamics", "reproducibility", "computational", "cryptanalysis", "deterministic", "encapsulation"]
       };
 
-      let duration = 60;
-      let timeLeft = 60;
-      let difficulty = "medium";
+      const savedPrefs = JSON.parse(localStorage.getItem("typexSettings") || "{}");
+      let duration = Number(savedPrefs.duration) || 60;
+      let timeLeft = duration;
+      let difficulty = savedPrefs.difficulty || "medium";
       let words = [];
       let currentWordIdx = 0;
       let typedWords = []; // array of strings typed per word
@@ -465,7 +468,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (timeLeft <= 0) {
             clearInterval(timerId);
             finished = true;
-            statusText.textContent = "Session complete! Click View Sample Results or Restart.";
+            const elapsedSeconds = Math.max(duration, 1);
+            const finalWpm = Math.round((correctChars / 5) / (elapsedSeconds / 60));
+            const finalAccuracy = totalCharsTyped > 0 ? Math.round((correctChars / totalCharsTyped) * 100) : 100;
+            const run = {
+              wpm: finalWpm,
+              accuracy: finalAccuracy,
+              characters: totalCharsTyped,
+              difficulty: difficulty,
+              duration: duration,
+              date: new Date().toISOString()
+            };
+            const history = JSON.parse(localStorage.getItem("typexRuns") || "[]");
+            history.unshift(run);
+            localStorage.setItem("typexRuns", JSON.stringify(history.slice(0, 50)));
+            statusText.textContent = "Session complete! Your result was saved on this device.";
           }
         }, 1000);
       }
