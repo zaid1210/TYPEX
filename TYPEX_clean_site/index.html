@@ -1,0 +1,574 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TYPEX — Precision Neural Typing Test</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B76DFF',
+        'on-primary': '#1A0033',
+        'primary-container': '#7E22CE',
+        'on-primary-container': '#FAECFF',
+        'secondary': '#38BDF8',
+        'on-secondary': '#001E2C',
+        'secondary-container': '#0284C7',
+        'on-secondary-container': '#131416',
+        'success': '#22C55E',
+        'on-success': '#03220E',
+        'error': '#F87171',
+        'on-error': '#3B0606',
+        'background': '#07070B',
+        'on-background': '#F1EFF7',
+        'surface': '#0D0D14',
+        'on-surface': '#F1EFF7',
+        'surface-container-low': '#13131C',
+        'surface-container': '#181824',
+        'surface-container-high': '#202030',
+        'surface-container-highest': '#2A2A3D',
+        'on-surface-variant': '#A09CB0',
+        'outline': '#6E6B7D',
+        'outline-variant': '#2B2B3D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Hubot Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-arena': ['30px', { lineHeight: '48px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'mono-arena-mobile': ['22px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'mono-stat': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'mono-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'keystroke': '80ms',
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'keystroke': '0ms',
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'keystroke': 'ease-out',
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes cursorPulse {
+      0%, 100% { border-color: #38BDF8; }
+      50% { border-color: rgba(56, 189, 248, 0.25); }
+    }
+    .typing-cursor-active {
+      animation: cursorPulse 1s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex flex-col selection:bg-primary/30 selection:text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-background/85 backdrop-blur-md border-b border-outline-variant">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-high border border-primary/40 shadow-[0_0_14px_rgba(183,109,255,0.28)]">
+          <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16"></path>
+            <path d="M12 7v11"></path>
+            <path d="M17 14l4 4m0-4l-4 4" class="text-secondary" stroke="currentColor"></path>
+          </svg>
+        </span>
+        <span class="font-headline text-title-md tracking-tight text-on-background">TYPEX</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xs">
+        <a href="index.html" class="px-3 py-2 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">Home</a>
+        <a href="index.html" aria-current="page" class="px-3 py-2 rounded-sm font-label text-label-lg text-secondary bg-surface-container border border-secondary/30 shadow-[0_0_12px_rgba(56,189,248,0.15)]">Typing Test</a>
+        <a href="profile.html" class="px-3 py-2 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface">Profile</a>
+        <a href="leaderboard.html" class="px-3 py-2 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">Leaderboard</a>
+        
+        
+        
+      </nav>
+
+      <!-- Right Actions: Profile & Mobile Menu -->
+      <div class="flex items-center gap-gutter-sm">
+        <a href="profile.html" aria-label="Open profile dashboard" class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant hover:border-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span class="w-6 h-6 rounded-full bg-primary/20 border border-primary/50 flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-body-md">person</span>
+          </span>
+          <span class="hidden sm:inline font-label text-label-sm text-on-surface">kairo_dev</span>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-md">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-menu" hidden aria-label="Mobile navigation" class="lg:hidden border-t border-outline-variant bg-surface-container-low px-gutter-md py-gutter-md">
+      <div class="grid grid-cols-2 gap-gutter-xs">
+        <a href="index.html" class="px-3 py-2 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface">Home</a>
+        <a href="index.html" aria-current="page" class="px-3 py-2 rounded-sm font-label text-label-lg text-secondary bg-surface-container">Typing Test</a>
+        <a href="profile.html">Profile</a>
+        <a href="leaderboard.html" class="px-3 py-2 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface">Leaderboard</a>
+        
+        
+        
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg md:py-gutter-xl flex flex-col justify-between gap-gutter-lg">
+
+    <!-- Typing Test Controls Bar -->
+    <section aria-label="Test configuration" class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-gutter-md bg-surface-container/80 backdrop-blur-md border border-outline-variant rounded-lg p-gutter-sm md:px-gutter-md">
+      <!-- Time Controls -->
+      <div class="flex flex-wrap items-center gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-variant px-2 flex items-center gap-1">
+          <span class="material-symbols-outlined text-body-md text-secondary">timer</span>
+          Time
+        </span>
+        <div role="group" aria-label="Test duration" class="flex flex-wrap items-center gap-gutter-xs">
+          <button type="button" data-time="15" class="time-btn px-3 py-1.5 rounded-sm font-mono text-mono-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">15s</button>
+          <button type="button" data-time="30" class="time-btn px-3 py-1.5 rounded-sm font-mono text-mono-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">30s</button>
+          <button type="button" data-time="60" class="time-btn px-3 py-1.5 rounded-sm font-mono text-mono-sm bg-primary text-on-primary shadow-[0_0_12px_rgba(183,109,255,0.4)] transition-colors duration-state-change">60s</button>
+          <button type="button" data-time="120" class="time-btn px-3 py-1.5 rounded-sm font-mono text-mono-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">120s</button>
+          <button type="button" id="custom-time-toggle" class="time-btn px-3 py-1.5 rounded-sm font-label text-label-sm text-on-surface-variant hover:text-secondary hover:bg-surface-container-high transition-colors duration-state-change">Custom</button>
+        </div>
+
+        <!-- Inline Custom Time Input -->
+        <div id="custom-time-box" hidden class="flex items-center gap-gutter-xs pl-2">
+          <input id="custom-time-input" type="number" min="5" max="600" value="45" aria-label="Custom duration in seconds" class="w-20 px-2 py-1 rounded-sm bg-surface border border-outline-variant text-on-surface font-mono text-mono-sm focus:border-secondary focus:ring-0">
+          <button id="apply-custom-time" type="button" class="px-2.5 py-1 rounded-sm bg-secondary text-on-secondary font-label text-label-sm hover:brightness-110">Set</button>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="hidden lg:block w-px h-6 bg-outline-variant"></div>
+
+      <!-- Difficulty Modes -->
+      <div class="flex flex-wrap items-center gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-variant px-2 flex items-center gap-1">
+          <span class="material-symbols-outlined text-body-md text-primary">tune</span>
+          Mode
+        </span>
+        <div role="group" aria-label="Difficulty mode" class="flex flex-wrap items-center gap-gutter-xs">
+          <button type="button" data-diff="easy" class="diff-btn px-3 py-1.5 rounded-sm font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">Easy</button>
+          <button type="button" data-diff="medium" class="diff-btn px-3 py-1.5 rounded-sm font-label text-label-sm bg-secondary/20 text-secondary border border-secondary/40 transition-colors duration-state-change">Medium</button>
+          <button type="button" data-diff="hard" class="diff-btn px-3 py-1.5 rounded-sm font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">Hard</button>
+          <button type="button" data-diff="expert" class="diff-btn px-3 py-1.5 rounded-sm font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">Expert</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Statistics Strip -->
+    <section aria-label="Live typing statistics" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-sm">
+      <!-- WPM -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container/80 backdrop-blur-md border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <header class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">WPM</span>
+          <span class="material-symbols-outlined text-body-md text-primary">speed</span>
+        </header>
+        <p id="stat-wpm" class="font-mono text-mono-stat text-primary tabular-nums" data-design-text-token="mono-stat">0</p>
+      </article>
+
+      <!-- Accuracy -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container/80 backdrop-blur-md border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <header class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Accuracy</span>
+          <span class="material-symbols-outlined text-body-md text-success">check_circle</span>
+        </header>
+        <p id="stat-acc" class="font-mono text-mono-stat text-on-surface tabular-nums" data-design-text-token="mono-stat">100%</p>
+      </article>
+
+      <!-- Characters Typed -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container/80 backdrop-blur-md border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <header class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Characters</span>
+          <span class="material-symbols-outlined text-body-md text-on-surface-variant">keyboard</span>
+        </header>
+        <p id="stat-chars" class="font-mono text-mono-stat text-on-surface tabular-nums" data-design-text-token="mono-stat">0</p>
+      </article>
+
+      <!-- Correct Words -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container/80 backdrop-blur-md border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <header class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Correct</span>
+          <span class="material-symbols-outlined text-body-md text-success">done_all</span>
+        </header>
+        <p id="stat-correct-words" class="font-mono text-mono-stat text-success tabular-nums" data-design-text-token="mono-stat">0</p>
+      </article>
+
+      <!-- Incorrect Words -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container/80 backdrop-blur-md border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <header class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Incorrect</span>
+          <span class="material-symbols-outlined text-body-md text-error">error</span>
+        </header>
+        <p id="stat-incorrect-words" class="font-mono text-mono-stat text-error tabular-nums" data-design-text-token="mono-stat">0</p>
+      </article>
+
+      <!-- Remaining Time -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container/80 backdrop-blur-md border border-secondary/40 rounded-md p-gutter-md flex flex-col gap-gutter-xs shadow-[0_0_16px_rgba(56,189,248,0.1)]">
+        <header class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Time Left</span>
+          <span class="material-symbols-outlined text-body-md text-secondary">hourglass_top</span>
+        </header>
+        <p id="stat-timer" class="font-mono text-mono-stat text-secondary tabular-nums" data-design-text-token="mono-stat">60s</p>
+      </article>
+    </section>
+
+    <!-- Main Central Typing Arena -->
+    <section aria-label="Typing test arena" class="flex-1 flex flex-col justify-center gap-gutter-lg py-gutter-md">
+      <div id="typing-arena-card" tabindex="0" class="relative bg-surface/90 backdrop-blur-md border border-outline-variant hover:border-primary/50 focus:border-secondary rounded-xl p-gutter-lg md:p-gutter-xl shadow-[0_0_40px_rgba(183,109,255,0.06)] transition-colors duration-state-change cursor-text">
+        <!-- Hidden input for capturing keystrokes cleanly on desktop & mobile -->
+        <input id="typing-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type the displayed words here" class="sr-only">
+
+        <!-- Status indicator row -->
+        <div class="flex items-center justify-between mb-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span id="arena-status-dot" class="w-2 h-2 rounded-full bg-secondary"></span>
+            <span id="arena-status-text" class="font-label text-label-sm text-on-surface-variant">Click anywhere or start typing to begin</span>
+          </div>
+          <span id="arena-mode-pill" class="font-mono text-mono-sm text-primary bg-primary/10 border border-primary/30 px-2.5 py-0.5 rounded-full">60s • Medium</span>
+        </div>
+
+        <!-- Horizontal Word Stream -->
+        <div id="word-stream" class="font-mono text-mono-arena-mobile md:text-mono-arena text-on-surface-variant select-none leading-relaxed overflow-hidden min-h-40 flex flex-wrap content-start gap-x-4 gap-y-2 transition-transform duration-keystroke ease-keystroke">
+          <!-- Words injected by JS -->
+        </div>
+
+        <!-- Progress bar at bottom of arena -->
+        <div class="mt-gutter-lg h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+          <div id="time-progress-bar" class="h-full bg-secondary w-full transition-transform duration-state-change origin-left"></div>
+        </div>
+      </div>
+
+      <!-- Arena Action Controls -->
+      <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+        <button id="restart-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg shadow-[0_0_20px_rgba(183,109,255,0.35)] hover:shadow-[0_0_28px_rgba(183,109,255,0.6)] hover:brightness-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-transform transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+          <span data-design-text-token="label-lg">Restart Test</span>
+        </button>
+
+        <a href="results.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface-container-high text-on-surface font-label text-label-lg border border-outline-variant hover:border-secondary hover:text-secondary hover:shadow-[0_0_16px_rgba(56,189,248,0.25)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-transform transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+          <span data-design-text-token="label-lg">View Sample Results</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Subtle Keyboard Shortcut Hint Footer -->
+    <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-md border-t border-outline-variant text-on-surface-variant">
+      <div class="flex items-center gap-gutter-md font-label text-label-sm">
+        <span class="flex items-center gap-1.5">
+          <kbd class="px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface">Esc</kbd>
+          <span>Reset session</span>
+        </span>
+        <span class="hidden sm:flex items-center gap-1.5">
+          <kbd class="px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface">Space</kbd>
+          <span>Next word</span>
+        </span>
+      </div>
+      <span class="font-label text-label-sm text-on-surface-variant">TYPEX Neural Engine v2.4</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const WORD_POOLS = {
+        easy: ["time", "code", "fast", "type", "neon", "blue", "dark", "grid", "word", "play", "jump", "star", "core", "link", "data", "flow", "node", "byte", "key", "line", "soft", "glow", "view", "page", "mode", "test", "rank", "best", "wave", "sync"],
+        medium: ["neural", "system", "velocity", "quantum", "matrix", "stream", "signal", "protocol", "latency", "cursor", "syntax", "compile", "terminal", "network", "horizon", "kinetic", "vector", "cipher", "digital", "spectrum", "module", "precision", "dynamic", "element", "runtime", "console", "circuit", "beacon", "process", "interface"],
+        hard: ["asynchronous", "architecture", "cryptography", "cybernetic", "optimization", "polymorphism", "deterministic", "concurrency", "throughput", "abstraction", "virtualization", "telemetry", "orchestration", "middleware", "serialization", "authentication", "distributed", "hyperbolic", "wavelength", "infrastructure", "calibration", "benchmark", "equilibrium", "oscillation"],
+        expert: ["microarchitecture", "multithreading", "synchronization", "interoperability", "decentralization", "parallelism", "observability", "vectorization", "idempotency", "backpropagation", "spectrophotometry", "electromagnetic", "thermodynamics", "reproducibility", "computational", "cryptanalysis", "deterministic", "encapsulation"]
+      };
+
+      const savedPrefs = JSON.parse(localStorage.getItem("typexSettings") || "{}");
+      let duration = Number(savedPrefs.duration) || 60;
+      let timeLeft = duration;
+      let difficulty = savedPrefs.difficulty || "medium";
+      let words = [];
+      let currentWordIdx = 0;
+      let typedWords = []; // array of strings typed per word
+      let timerId = null;
+      let started = false;
+      let finished = false;
+      let totalCharsTyped = 0;
+      let correctChars = 0;
+
+      const wordStreamEl = document.getElementById("word-stream");
+      const inputEl = document.getElementById("typing-input");
+      const arenaCard = document.getElementById("typing-arena-card");
+      const statWpm = document.getElementById("stat-wpm");
+      const statAcc = document.getElementById("stat-acc");
+      const statChars = document.getElementById("stat-chars");
+      const statCorrectWords = document.getElementById("stat-correct-words");
+      const statIncorrectWords = document.getElementById("stat-incorrect-words");
+      const statTimer = document.getElementById("stat-timer");
+      const progressBar = document.getElementById("time-progress-bar");
+      const statusText = document.getElementById("arena-status-text");
+      const modePill = document.getElementById("arena-mode-pill");
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      mobileBtn.addEventListener("click", () => {
+        const isHidden = mobileMenu.hasAttribute("hidden");
+        if (isHidden) {
+          mobileMenu.removeAttribute("hidden");
+          mobileBtn.setAttribute("aria-expanded", "true");
+        } else {
+          mobileMenu.setAttribute("hidden", "");
+          mobileBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      function generateWords(count = 36) {
+        const pool = WORD_POOLS[difficulty];
+        const list = [];
+        for (let i = 0; i < count; i++) {
+          list.push(pool[Math.floor(Math.random() * pool.length)]);
+        }
+        return list;
+      }
+
+      function renderWords() {
+        wordStreamEl.innerHTML = "";
+        words.forEach((word, wIdx) => {
+          const wordSpan = document.createElement("span");
+          wordSpan.className = "inline-flex tracking-wide";
+          const typed = typedWords[wIdx] || "";
+          const isCurrent = wIdx === currentWordIdx;
+
+          for (let cIdx = 0; cIdx < word.length; cIdx++) {
+            const charSpan = document.createElement("span");
+            charSpan.textContent = word[cIdx];
+
+            if (cIdx < typed.length) {
+              if (typed[cIdx] === word[cIdx]) {
+                charSpan.className = "text-success transition-colors duration-keystroke";
+              } else {
+                charSpan.className = "text-error underline decoration-error/60 transition-colors duration-keystroke";
+              }
+            } else {
+              charSpan.className = "text-on-surface-variant";
+            }
+
+            if (isCurrent && cIdx === typed.length) {
+              charSpan.className += " border-l-2 border-secondary shadow-[-4px_0_12px_rgba(56,189,248,0.85)] typing-cursor-active";
+            }
+            wordSpan.appendChild(charSpan);
+          }
+
+          if (isCurrent && typed.length >= word.length) {
+            const endCursor = document.createElement("span");
+            endCursor.className = "inline-block w-0.5 h-8 bg-secondary shadow-[0_0_12px_rgba(56,189,248,0.9)] typing-cursor-active self-center";
+            wordSpan.appendChild(endCursor);
+          }
+
+          wordStreamEl.appendChild(wordSpan);
+        });
+      }
+
+      function updateStats() {
+        const elapsed = Math.max(duration - timeLeft, 1);
+        let cWords = 0;
+        let iWords = 0;
+        for (let i = 0; i < currentWordIdx; i++) {
+          if (typedWords[i] === words[i]) cWords++;
+          else iWords++;
+        }
+        const wpm = started ? Math.round((correctChars / 5) / (elapsed / 60)) : 0;
+        const acc = totalCharsTyped > 0 ? Math.round((correctChars / totalCharsTyped) * 100) : 100;
+
+        statWpm.textContent = String(wpm);
+        statAcc.textContent = acc + "%";
+        statChars.textContent = String(totalCharsTyped);
+        statCorrectWords.textContent = String(cWords);
+        statIncorrectWords.textContent = String(iWords);
+        statTimer.textContent = timeLeft + "s";
+        progressBar.style.transform = "scaleX(" + (timeLeft / duration) + ")";
+      }
+
+      function resetTest() {
+        clearInterval(timerId);
+        timerId = null;
+        started = false;
+        finished = false;
+        timeLeft = duration;
+        currentWordIdx = 0;
+        totalCharsTyped = 0;
+        correctChars = 0;
+        words = generateWords(36);
+        typedWords = words.map(() => "");
+        inputEl.value = "";
+        statusText.textContent = "Click anywhere or start typing to begin";
+        modePill.textContent = duration + "s • " + difficulty.charAt(0).toUpperCase() + difficulty.slice(1);
+        renderWords();
+        updateStats();
+      }
+
+      function startTimer() {
+        if (started) return;
+        started = true;
+        statusText.textContent = "Session live — keep your rhythm";
+        timerId = setInterval(() => {
+          timeLeft--;
+          updateStats();
+          if (timeLeft <= 0) {
+            clearInterval(timerId);
+            finished = true;
+            const elapsedSeconds = Math.max(duration, 1);
+            const finalWpm = Math.round((correctChars / 5) / (elapsedSeconds / 60));
+            const finalAccuracy = totalCharsTyped > 0 ? Math.round((correctChars / totalCharsTyped) * 100) : 100;
+            const run = {
+              wpm: finalWpm,
+              accuracy: finalAccuracy,
+              characters: totalCharsTyped,
+              difficulty: difficulty,
+              duration: duration,
+              date: new Date().toISOString()
+            };
+            const history = JSON.parse(localStorage.getItem("typexRuns") || "[]");
+            history.unshift(run);
+            localStorage.setItem("typexRuns", JSON.stringify(history.slice(0, 50)));
+            statusText.textContent = "Session complete! Your result was saved on this device.";
+          }
+        }, 1000);
+      }
+
+      arenaCard.addEventListener("click", () => {
+        inputEl.focus();
+      });
+
+      inputEl.addEventListener("input", (e) => {
+        if (finished) return;
+        startTimer();
+        const val = inputEl.value;
+        if (val.endsWith(" ")) {
+          if (typedWords[currentWordIdx].length > 0 && currentWordIdx < words.length - 1) {
+            currentWordIdx++;
+          }
+          inputEl.value = "";
+        } else {
+          const prevLen = typedWords[currentWordIdx].length;
+          typedWords[currentWordIdx] = val;
+          if (val.length > prevLen) {
+            totalCharsTyped++;
+            const idx = val.length - 1;
+            if (words[currentWordIdx][idx] === val[idx]) {
+              correctChars++;
+            }
+          }
+        }
+        renderWords();
+        updateStats();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          resetTest();
+        }
+      });
+
+      document.getElementById("restart-btn").addEventListener("click", () => {
+        resetTest();
+        inputEl.focus();
+      });
+
+      // Time buttons
+      document.querySelectorAll("[data-time]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          duration = parseInt(btn.getAttribute("data-time"), 10);
+          document.querySelectorAll(".time-btn").forEach((b) => {
+            b.className = "time-btn px-3 py-1.5 rounded-sm font-mono text-mono-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change";
+          });
+          btn.className = "time-btn px-3 py-1.5 rounded-sm font-mono text-mono-sm bg-primary text-on-primary shadow-[0_0_12px_rgba(183,109,255,0.4)] transition-colors duration-state-change";
+          document.getElementById("custom-time-box").setAttribute("hidden", "");
+          resetTest();
+        });
+      });
+
+      document.getElementById("custom-time-toggle").addEventListener("click", () => {
+        const box = document.getElementById("custom-time-box");
+        box.toggleAttribute("hidden");
+      });
+
+      document.getElementById("apply-custom-time").addEventListener("click", () => {
+        const val = parseInt(document.getElementById("custom-time-input").value, 10);
+        if (val >= 5 && val <= 600) {
+          duration = val;
+          resetTest();
+        }
+      });
+
+      // Difficulty buttons
+      document.querySelectorAll("[data-diff]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          difficulty = btn.getAttribute("data-diff");
+          document.querySelectorAll(".diff-btn").forEach((b) => {
+            b.className = "diff-btn px-3 py-1.5 rounded-sm font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change";
+          });
+          btn.className = "diff-btn px-3 py-1.5 rounded-sm font-label text-label-sm bg-secondary/20 text-secondary border border-secondary/40 transition-colors duration-state-change";
+          resetTest();
+        });
+      });
+
+      // Initialize with realistic preview state on first word so cursor & soft-grey words are immediately clear
+      resetTest();
+    })();
+  </script>
+
+
+</body></html>
