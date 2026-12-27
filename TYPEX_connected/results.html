@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TYPEX — Test Results</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B76DFF',
+        'on-primary': '#1A0033',
+        'primary-container': '#7E22CE',
+        'on-primary-container': '#FAECFF',
+        'secondary': '#38BDF8',
+        'on-secondary': '#001E2C',
+        'secondary-container': '#0284C7',
+        'on-secondary-container': '#131416',
+        'success': '#22C55E',
+        'on-success': '#03220E',
+        'error': '#F87171',
+        'on-error': '#3B0606',
+        'background': '#07070B',
+        'on-background': '#F1EFF7',
+        'surface': '#0D0D14',
+        'on-surface': '#F1EFF7',
+        'surface-container-low': '#13131C',
+        'surface-container': '#181824',
+        'surface-container-high': '#202030',
+        'surface-container-highest': '#2A2A3D',
+        'on-surface-variant': '#A09CB0',
+        'outline': '#6E6B7D',
+        'outline-variant': '#2B2B3D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Hubot Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-arena': ['30px', { lineHeight: '48px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'mono-arena-mobile': ['22px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'mono-stat': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'mono-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'keystroke': '80ms',
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'keystroke': '0ms',
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'keystroke': 'ease-out',
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-background/85 backdrop-blur-md border-b border-outline-variant">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <a href="index.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-high border border-primary/40 shadow-[0_0_14px_rgba(183,109,255,0.28)]">
+          <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16"></path>
+            <path d="M12 7v11"></path>
+            <path d="M17 14l4 4m0-4l-4 4" class="text-secondary" stroke="currentColor"></path>
+          </svg>
+        </span>
+        <span class="font-headline text-title-md tracking-tight text-on-background">TYPEX</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xs">
+        <a href="index.html" class="px-3 py-2 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">Home</a>
+        <a href="index.html" class="px-3 py-2 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">Typing Test</a>
+        <a href="leaderboard.html" class="px-3 py-2 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">Leaderboard</a>
+        <a href="leaderboard.html" class="px-3 py-2 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">Challenges</a>
+        <a href="../profile/Profile.html" class="px-3 py-2 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">Statistics</a>
+        <a href="../profile/Profile.html" class="px-3 py-2 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">Settings</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../profile/Profile.html" aria-label="Open profile dashboard" class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant hover:border-primary transition-colors duration-state-change">
+          <span class="w-6 h-6 rounded-full bg-primary/20 border border-primary/50 flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-body-md">person</span>
+          </span>
+          <span class="hidden sm:inline font-label text-label-sm text-on-surface">kairo_dev</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Header Summary -->
+    <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="inline-flex items-center gap-gutter-xs self-start px-3 py-1 rounded-full bg-primary/15 border border-primary/40 text-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-md">bolt</span>
+          <span>60s • Medium • English</span>
+        </div>
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-background">Session Complete</h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <a href="index.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg shadow-[0_0_20px_rgba(183,109,255,0.35)] hover:shadow-[0_0_28px_rgba(183,109,255,0.6)] hover:brightness-110 active:scale-95 transition-transform transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+          <span data-design-text-token="label-lg">Restart Test</span>
+        </a>
+
+        <button id="share-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface-container-high text-on-surface font-label text-label-lg border border-outline-variant hover:border-secondary hover:text-secondary hover:shadow-[0_0_16px_rgba(56,189,248,0.25)] active:scale-95 transition-transform transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">share</span>
+          <span id="share-label" data-design-text-token="label-lg">Share Results</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Primary Metrics Grid -->
+    <section aria-label="Result metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+      <!-- Final WPM -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="sm:col-span-2 lg:col-span-1 bg-surface-container/80 backdrop-blur-md border border-primary/50 rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm shadow-[0_0_24px_rgba(183,109,255,0.14)]">
+        <header class="flex items-center justify-between">
+          <h2 class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Final WPM</h2>
+          <span class="material-symbols-outlined text-primary text-title-md">speed</span>
+        </header>
+        <p class="font-mono text-display-lg-mobile md:text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">128</p>
+      </article>
+
+      <!-- Accuracy -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container/80 backdrop-blur-md border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+        <header class="flex items-center justify-between">
+          <h2 class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Accuracy</h2>
+          <span class="material-symbols-outlined text-success text-title-md">check_circle</span>
+        </header>
+        <p class="font-mono text-mono-stat text-success tabular-nums" data-design-text-token="mono-stat">98.4%</p>
+      </article>
+
+      <!-- Correct Characters -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container/80 backdrop-blur-md border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+        <header class="flex items-center justify-between">
+          <h2 class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Correct Chars</h2>
+          <span class="material-symbols-outlined text-success text-title-md">spellcheck</span>
+        </header>
+        <p class="font-mono text-mono-stat text-on-surface tabular-nums" data-design-text-token="mono-stat">632</p>
+      </article>
+
+      <!-- Incorrect Characters -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container/80 backdrop-blur-md border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+        <header class="flex items-center justify-between">
+          <h2 class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Incorrect Chars</h2>
+          <span class="material-symbols-outlined text-error text-title-md">cancel</span>
+        </header>
+        <p class="font-mono text-mono-stat text-error tabular-nums" data-design-text-token="mono-stat">10</p>
+      </article>
+
+      <!-- Time Completed -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container/80 backdrop-blur-md border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+        <header class="flex items-center justify-between">
+          <h2 class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Time</h2>
+          <span class="material-symbols-outlined text-secondary text-title-md">timer</span>
+        </header>
+        <p class="font-mono text-mono-stat text-secondary tabular-nums" data-design-text-token="mono-stat">60s</p>
+      </article>
+    </section>
+
+    <!-- Performance Graph -->
+    <section aria-label="Performance graph" class="bg-surface-container/80 backdrop-blur-md border border-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+        <div>
+          <h2 class="font-headline text-title-md text-on-surface">WPM &amp; Consistency Timeline</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Words per minute sampled every 5 seconds across your 60s run.</p>
+        </div>
+        <div class="flex items-center gap-gutter-md font-label text-label-sm">
+          <span class="flex items-center gap-1.5 text-on-surface">
+            <span class="w-3 h-0.5 bg-secondary inline-block"></span>
+            Net WPM
+          </span>
+          <span class="flex items-center gap-1.5 text-on-surface-variant">
+            <span class="w-3 h-0.5 bg-primary inline-block"></span>
+            Raw WPM
+          </span>
+          <span class="flex items-center gap-1.5 text-error">
+            <span class="w-2 h-2 rounded-full bg-error inline-block"></span>
+            Error
+          </span>
+        </div>
+      </div>
+
+      <div class="w-full overflow-x-auto">
+        <svg viewBox="0 0 800 240" class="w-full min-w-[540px] h-60" role="img" aria-label="WPM performance graph from 0s to 60s">
+          <defs>
+            <linearGradient id="wpmFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"></stop>
+              <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.0"></stop>
+            </linearGradient>
+          </defs>
+
+          <!-- Horizontal gridlines -->
+          <g stroke="#2B2B3D" stroke-width="1" stroke-dasharray="4 4">
+            <line x1="48" y1="30" x2="780" y2="30"></line>
+            <line x1="48" y1="80" x2="780" y2="80"></line>
+            <line x1="48" y1="130" x2="780" y2="130"></line>
+            <line x1="48" y1="180" x2="780" y2="180"></line>
+          </g>
+
+          <!-- Y-axis labels -->
+          <g fill="#A09CB0" font-family="Fragment Mono, monospace" font-size="11">
+            <text x="10" y="34">150</text>
+            <text x="10" y="84">120</text>
+            <text x="14" y="134">90</text>
+            <text x="14" y="184">60</text>
+          </g>
+
+          <!-- Raw WPM dashed curve -->
+          <path d="M48,148 C110,118 165,98 225,92 C285,86 345,76 405,68 C465,60 525,74 585,56 C645,42 710,48 780,44" fill="none" stroke="#B76DFF" stroke-width="2" stroke-dasharray="5 5" opacity="0.75"></path>
+
+          <!-- Net WPM area & line -->
+          <path d="M48,156 C110,126 165,108 225,102 C285,96 345,84 405,78 C465,70 525,84 585,68 C645,54 710,58 780,54 L780,200 L48,200 Z" fill="url(#wpmFill)"></path>
+          <path d="M48,156 C110,126 165,108 225,102 C285,96 345,84 405,78 C465,70 525,84 585,68 C645,54 710,58 780,54" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"></path>
+
+          <!-- Error markers -->
+          <circle cx="290" cy="95" r="4.5" fill="#F87171" stroke="#07070B" stroke-width="2"></circle>
+          <circle cx="525" cy="84" r="4.5" fill="#F87171" stroke="#07070B" stroke-width="2"></circle>
+
+          <!-- X-axis labels -->
+          <g fill="#A09CB0" font-family="Fragment Mono, monospace" font-size="11" text-anchor="middle">
+            <text x="48" y="222">0s</text>
+            <text x="170" y="222">10s</text>
+            <text x="292" y="222">20s</text>
+            <text x="414" y="222">30s</text>
+            <text x="536" y="222">40s</text>
+            <text x="658" y="222">50s</text>
+            <text x="772" y="222">60s</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const shareBtn = document.getElementById("share-btn");
+      const shareLabel = document.getElementById("share-label");
+      shareBtn.addEventListener("click", () => {
+        shareLabel.textContent = "Copied Summary!";
+        setTimeout(() => {
+          shareLabel.textContent = "Share Results";
+        }, 2000);
+      });
+    })();
+  </script>
+
+
+</body></html>
